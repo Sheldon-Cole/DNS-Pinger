@@ -24,8 +24,8 @@ jobs:
       - name: Set up container registry metadata
         id: reg
         run: |
-          HOST=$(echo "${{ gitea.server_url }}" | sed -e 's|^https\?://||')
-          IMAGE=$(echo "${HOST}/${{ gitea.repository }}" | tr '[:upper:]' '[:lower:]')
+          HOST=$(echo "${{ forgejo.server_url }}" | sed -e 's|^https\?://||')
+          IMAGE=$(echo "${HOST}/${{ forgejo.repository }}" | tr '[:upper:]' '[:lower:]')
           echo "host=${HOST}" >> $GITHUB_OUTPUT
           echo "image=${IMAGE}" >> $GITHUB_OUTPUT
 
@@ -33,7 +33,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: ${{ steps.reg.outputs.host }}
-          username: ${{ gitea.actor }}
+          username: ${{ forgejo.actor }}
           password: ${{ secrets.REGISTRY_TOKEN }}
 
       - name: Extract Docker metadata
